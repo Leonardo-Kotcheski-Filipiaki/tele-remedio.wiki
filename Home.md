@@ -38,7 +38,7 @@ O sistema funcionará com duas interfaces principais: usuário (cidadão) e admi
 
 # Arquitetura do Sistema
 
-Os diagramas C4 (Nível de Contexto e Nível de Container) podem ser encontrados na seção de documentação técnica.
+Os diagramas C4 (Nível de Contexto, Nível de Container e Nível de Componente) podem ser encontrados no arquivo docs, dentro do projeto.
 
 # Tecnologias Utilizadas
 
