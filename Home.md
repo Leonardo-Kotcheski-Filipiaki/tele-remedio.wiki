@@ -42,7 +42,7 @@ Os diagramas C4 (Nível de Contexto e Nível de Container) podem ser encontrados
 
 # Tecnologias Utilizadas
 
-* Frontend: Flutter (Aplicativo Móvel), React (Portal Web e Dashboard Admin).
+* Frontend: _Em desenvolvimento_
 
 * Backend: API Rest com Node.js.
 
