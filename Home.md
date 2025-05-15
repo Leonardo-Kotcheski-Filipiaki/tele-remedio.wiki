@@ -48,6 +48,81 @@ Os diagramas C4 (Nível de Contexto e Nível de Container) podem ser encontrados
 
 * Banco de Dados: MySQL.
 
+# Testes com Postman
+
+Os testes foram realizados utilizando o Postman para verificar as funcionalidades da API.
+
+Endpoints Testados
+
+### Cadastro de Usuário: POST localhost:3000/registro/usuario/:criador
+
+Body:
+```json
+{
+  "nome": "Beatriz Souza",  
+  "senha": "303030",
+  "cpf": "518.762.901-53",
+  "idade": 25,
+  "data_nascimento": "1999-11-28",
+  "telefone": "51987654321",
+  "email": "bsouza@example.net",
+  "endereco": {
+    "logradouro": "Avenida das Acácias",
+    "numero": "456",
+    "bairro": "Jardim Primavera",
+    "cidade": "Porto Alegre",
+    "estado": "RS"
+  }
+}
+```
+### Cadastro de Administrador: POST localhost:3000/register/administrator/:criador
+
+Body:
+```json
+{
+  "nome": "Leonardo Kotcheski Filipiaki",
+  "senha": "15121512",
+  "cpf": "035.200.890-33",
+  "email": "leonardokofi@admremedio.com"
+}
+```
+### Login de Usuário: GET localhost:3000/login
+
+Body:
+```json
+{
+  "nome": "Beatriz Souza",
+  "senha": "303030"
+}
+```
+### Login de Administrador: GET localhost:3000/login/administrador/interno
+
+Body:
+```json
+{
+  "nome": "Leonardo Kotcheski Filipiaki",
+  "senha": "15121512",
+  "cpf": "03520089033"
+}
+```
+### Registro de Item no Estoque: POST localhost:3000/registro/item/:criador
+
+Body:
+```json
+{
+  "nome_produto": "Paracetamol 500mg",
+  "quantidade": 250,
+  "listar": 0
+}
+```
+### Alterar Status dos Usuários: PATCH localhost:3000/alterar/status/:id/:tipo/:idRealizador
+
+Body:
+```json
+{
+  "status": 0
+}
+```
 # Como Executar o Projeto
 
 1. Clone o repositório.
