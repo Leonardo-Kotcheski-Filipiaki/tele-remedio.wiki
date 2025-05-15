@@ -46,7 +46,7 @@ Os diagramas C4 (Nível de Contexto e Nível de Container) podem ser encontrados
 
 * Backend: API Rest com Node.js.
 
-* Banco de Dados: PostgreSQL.
+* Banco de Dados: MySQL.
 
 # Como Executar o Projeto
 
