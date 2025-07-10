@@ -1,62 +1,70 @@
-Sistema de Entrega Gratuita de Remédios
+# Sistema de Entrega Gratuita de Remédios
 
-# Introdução
+## Introdução
 
-A proposta deste sistema é desenvolver uma plataforma digital para facilitar o acesso da população a medicamentos gratuitos oferecidos por unidades públicas de saúde, como postos e farmácias populares. O objetivo principal é automatizar e agilizar o processo de solicitação, separação e entrega domiciliar de remédios, garantindo maior conforto aos pacientes, especialmente àqueles com mobilidade reduzida, idosos ou que vivem em regiões mais afastadas.
+O **Tele-Remédio** é uma plataforma digital desenvolvida para facilitar o acesso da população a medicamentos gratuitos distribuídos pelo Sistema Único de Saúde (SUS). O sistema busca automatizar e agilizar o processo de solicitação, aprovação e entrega domiciliar de medicamentos, atendendo principalmente pessoas com mobilidade reduzida, idosos ou residentes em áreas afastadas.
 
-# Motivação
+## Motivação
 
-Atualmente, muitos cidadãos enfrentam dificuldades para obter medicamentos distribuídos gratuitamente pelo sistema público de saúde, seja por falta de mobilidade, tempo ou informação. Isso pode resultar no abandono de tratamentos, agravamento de doenças e sobrecarga nas unidades de saúde. Além disso, o controle manual da distribuição de remédios pode gerar problemas como desperdício, fraudes e desorganização.
+Atualmente, muitos cidadãos enfrentam dificuldades para retirar medicamentos gratuitos, seja por questões logísticas, de saúde ou falta de informação. Tais obstáculos podem levar à interrupção de tratamentos, agravamento de quadros clínicos e aumento da demanda nas unidades de saúde. Além disso, o controle manual pode gerar desperdício, fraudes e desorganização nos estoques públicos.
 
-# Solução Proposta
+## Solução Proposta
 
-O sistema funcionará com duas interfaces principais: usuário (cidadão) e administrador (servidor da saúde). A plataforma permitirá o cadastro de usuários, solicitação de medicamentos, acompanhamento de pedidos e gerenciamento de estoques de forma integrada e automatizada.
+O sistema possui diferentes perfis de acesso:
 
-# Funcionalidades
+- **Cidadão (Usuário)**: realiza o cadastro, solicita medicamentos e acompanha o status do pedido.
+- **Administrador (Servidor Público)**: aprova pedidos, controla estoques, gerencia usuários.
+- **Entregador**: visualiza pedidos prontos e realiza as entregas.
 
-## Para o cidadão:
+## Funcionalidades
 
-* Cadastro com dados pessoais.
+### Para o Cidadão
 
-* Solicitação de um ou mais medicamentos disponíveis.
+- Cadastro de informações pessoais.
+- Solicitação de medicamentos.
+- Acompanhamento do status dos pedidos.
+- Histórico de solicitações anteriores.
 
-* Acompanhamento em tempo real do status do pedido.
+### Para o Administrador
 
-* Histórico de pedidos realizados.
+- Cadastro e gerenciamento de medicamentos.
+- Validação de pedidos com base em receita e disponibilidade.
+- Controle de estoque com alertas de escassez.
+- Organização de entregas e rotas.
+- Gerenciamento de usuários e permissões.
 
-## Para o administrador:
+### Para o Entregador
 
-* Cadastro e atualização de medicamentos (nome, dosagem, quantidade, validade).
+- Acesso a pedidos aprovados.
+- Visualização de rotas e dados do paciente para entrega.
 
-* Verificação e aprovação dos pedidos (validar receita, conferir estoque).
+## Arquitetura do Sistema
 
-* Controle de estoque (entrada, saída, alerta de baixo estoque).
+A aplicação foi documentada utilizando a abordagem **C4 Model**, composta por três níveis de detalhamento:
 
-* Organização e acompanhamento das rotas de entrega.
+- **Nível 1 – Diagrama de Contexto**: Representa a interação dos perfis com o sistema como um todo.
+- **Nível 2 – Diagrama de Container**: Mostra os principais contêineres da aplicação: backend (API REST), banco de dados e futura camada de frontend.
+- **Nível 3 – Diagrama de Componente**: Detalha os componentes internos da API, como controllers, middlewares e modelos ORM.
 
-* Gestão de usuários.
+> Os diagramas completos estão disponíveis na pasta `docs/` do projeto.
 
-# Arquitetura do Sistema
+## Tecnologias Utilizadas
 
-Os diagramas C4 (Nível de Contexto, Nível de Container e Nível de Componente) podem ser encontrados no arquivo docs, dentro do projeto.
+- **Backend**: Node.js com Express (API REST)
+- **Banco de Dados**: MySQL
+- **ORM**: Sequelize
+- **Frontend**: Em desenvolvimento
+- **Documentação de API**: Swagger/OpenAPI
+- **Autenticação**: JWT
 
-# Tecnologias Utilizadas
+## Testes com Postman
 
-* Frontend: _Em desenvolvimento_
+Testes manuais foram realizados com o Postman para verificar endpoints críticos. Exemplos:
 
-* Backend: API Rest com Node.js.
+### Cadastro de Usuário
 
-* Banco de Dados: MySQL.
+`POST localhost:3000/registro/usuario/:criador`
 
-# Testes com Postman
-
-Os testes foram realizados utilizando o Postman para verificar as funcionalidades da API.
-
-Endpoints Testados
-
-### Cadastro de Usuário: POST localhost:3000/registro/usuario/:criador
-
-Body:
 ```json
 {
   "nome": "Beatriz Souza",  
@@ -75,29 +83,33 @@ Body:
   }
 }
 ```
-### Cadastro de Administrador: POST localhost:3000/register/administrator/:criador
+### Cadastro de Administrador
 
-Body:
+`POST localhost:3000/register/administrator/:criador`
+
 ```json
 {
-  "nome": "Leonardo Kotcheski Filipiaki",
-  "senha": "15121512",
-  "cpf": "035.200.890-33",
-  "email": "leonardokofi@admremedio.com"
+  "nome": "Teste da silva",
+  "senha": "09879079087",
+  "cpf": "000.000.000-00",
+  "email": "teste@gmail.com"
 }
 ```
-### Login de Usuário: GET localhost:3000/login
 
-Body:
-```json
+### Login de Usuário
+
+`GET localhost:3000/login`
+
+```json 
 {
   "nome": "Beatriz Souza",
   "senha": "303030"
 }
 ```
-### Login de Administrador: GET localhost:3000/login/administrador/interno
 
-Body:
+### Login de Administrador
+`GET localhost:3000/login/administrador/interno`
+
 ```json
 {
   "nome": "Leonardo Kotcheski Filipiaki",
@@ -105,9 +117,10 @@ Body:
   "cpf": "03520089033"
 }
 ```
-### Registro de Item no Estoque: POST localhost:3000/registro/item/:criador
 
-Body:
+### Registro de Item no Estoque
+`POST localhost:3000/registro/item/:criador`
+
 ```json
 {
   "nome_produto": "Paracetamol 500mg",
@@ -115,34 +128,23 @@ Body:
   "listar": 0
 }
 ```
-### Alterar Status dos Usuários: PATCH localhost:3000/alterar/status/:id/:tipo/:idRealizador
 
-Body:
+### Alteração de Status de Usuário
+`PATCH localhost:3000/alterar/status/:id/:tipo/:idRealizador`
+
 ```json
 {
   "status": 0
 }
 ```
-# Como Executar o Projeto
 
-1. Clone o repositório.
+### Como Executar o Projeto
 
-2. Instale as dependências com npm install.
+- Clone o repositório com git clone.
+- Instale as dependências com npm install.
+- Inicie o servidor com npm start.
+- Acesse via Postman ou futura interface frontend.
 
-3. Inicie o backend com npm start.
-
-4. Acesse a aplicação via navegador ou dispositivo móvel.
-
-# Contribuições
-
-Contribuições são bem-vindas! Por favor, abra uma issue ou envie um pull request com melhorias ou correções.
-
-# Autores
-
-> Bernardo dos Santos Brussius
-
-> Leonardo Kotcheski Filipiaki
-
-# Licença
-
-Este projeto está licenciado sob a Licença MIT.
+### Autores
+- Bernardo dos Santos Brussius
+- Leonardo Kotcheski Filipiaki
