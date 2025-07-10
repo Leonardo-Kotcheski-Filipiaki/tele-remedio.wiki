@@ -155,8 +155,8 @@ Testes manuais foram realizados com o Postman para verificar endpoints críticos
 ### Alteração de exibição dos itens (Administrador)
 `PATCH /alterar/listagem?id=&status=`
 
-### Alteração de quantidade de itens (Administrador)
-`PATCH /alterar/quantidade?id=&quant=`
+### Alteração de quantidade de itens (Administrador) | (tipo = 0 para adição ou tipo = 1 para subtração)
+`PATCH /alterar/quantidade?id=&quant=&tipo=`
 
 ### Alteração de Status de Usuário (Administrador)
 `PATCH /alterar/pedido?status=&id=&alterador=`
