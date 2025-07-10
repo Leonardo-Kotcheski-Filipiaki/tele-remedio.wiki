@@ -91,7 +91,7 @@ Testes manuais foram realizados com o Postman para verificar endpoints críticos
 {
   "nome": "Sofia Almeida",
   "senha": "senhaSegura123",
-  "cpf": "456.987.123-55",
+  "cpf": "981.042.260-10",
   "email": "sofia.almeida@exemplo.com"
 }
 ```
