@@ -61,82 +61,105 @@ A aplicação foi documentada utilizando a abordagem **C4 Model**, composta por 
 
 Testes manuais foram realizados com o Postman para verificar endpoints críticos. Exemplos:
 
-### Cadastro de Usuário
+### Cadastro de Usuário (Administrador)
 
-`POST localhost:3000/registro/usuario/:criador`
+`POST /registro/usuario?criador`
 
 ```json
 {
-  "nome": "Beatriz Souza",  
-  "senha": "303030",
-  "cpf": "518.762.901-53",
-  "idade": 25,
-  "data_nascimento": "1999-11-28",
-  "telefone": "51987654321",
-  "email": "bsouza@example.net",
+  "nome": "Carlos Henrique Rocha",
+  "senha": "senhaSegura123",
+  "cpf": "702.394.041-80",
+  "idade": 31,
+  "data_nascimento": "1994-07-15",
+  "telefone": "21998765432",
+  "email": "carlos.rocha@email.com",
   "endereco": {
-    "logradouro": "Avenida das Acácias",
-    "numero": "456",
-    "bairro": "Jardim Primavera",
-    "cidade": "Porto Alegre",
-    "estado": "RS"
+    "logradouro": "Rua das Palmeiras",
+    "numero": "123",
+    "bairro": "Centro",
+    "cidade": "Rio de Janeiro",
+    "estado": "RJ"
   }
 }
 ```
-### Cadastro de Administrador
+### Cadastro de Administrador (Administrador)
 
-`POST localhost:3000/register/administrator/:criador`
+`POST /register/administrator?criador`
 
 ```json
 {
-  "nome": "Teste da silva",
-  "senha": "09879079087",
-  "cpf": "000.000.000-00",
-  "email": "teste@gmail.com"
+  "nome": "Sofia Almeida",
+  "senha": "senhaSegura123",
+  "cpf": "456.987.123-55",
+  "email": "sofia.almeida@exemplo.com"
+}
+```
+
+### Registro de Item no Estoque (Administrador)
+`POST /registro/item?criador=`
+
+```json
+{
+  "nome_produto": "Paracetamol 750mg",
+  "quantidade": 90,
+  "listar": 1
+}
+```
+
+### Registro do pedido (Usuario)
+`POST /registro/pedido?criador=`
+
+```json
+{
+    "items":[
+        {
+            "id": 1,
+            "qtd": 3
+        },
+        {
+            "id": 2,
+            "qtd": 2
+        }
+    ]
 }
 ```
 
 ### Login de Usuário
-
-`GET localhost:3000/login`
-
-```json 
-{
-  "nome": "Beatriz Souza",
-  "senha": "303030"
-}
-```
+`GET /login?nome=Carlos Henrique Rocha&senha=senhaSegura123`
 
 ### Login de Administrador
-`GET localhost:3000/login/administrador/interno`
+`GET /login/administrador/interno?nome=Sofia Almeida&senha=senhaSegura123&cpf=45698712355`
 
-```json
-{
-  "nome": "Leonardo Kotcheski Filipiaki",
-  "senha": "15121512",
-  "cpf": "03520089033"
-}
-```
+### Listar usuários (Administrador) | (tipo = 0 para Usuário, tipo = 1 para Administradores)
+`GET /listar/usuarios/todos?tipo=`
 
-### Registro de Item no Estoque
-`POST localhost:3000/registro/item/:criador`
+### Gerar código JWTHash, uso para configuração de variáveis de ambiente, não utilizar e desabilitar pós primeiro uso.
+`GET /gerarjwthash`
 
-```json
-{
-  "nome_produto": "Paracetamol 500mg",
-  "quantidade": 250,
-  "listar": 0
-}
-```
+### Listar os itens com visualização aberta (Usuário)
+`GET /listar/itens`
 
-### Alteração de Status de Usuário
-`PATCH localhost:3000/alterar/status/:id/:tipo/:idRealizador`
+### Listar todos os itens (Administrador)
+`GET /listar/itens/todos`
 
-```json
-{
-  "status": 0
-}
-```
+### Listar todos os itens (Usuário)
+`GET /listar/pedidos?id=`
+
+### Listar todos os pedidos (Administrador)
+`GET /listar/pedidos/todos`
+
+### Alteração de Status de Usuário (Administrador)
+`PATCH localhost:3000/alterar/status?id=&tipo=&idRealizador=&status=`
+
+### Alteração de exibição dos itens (Administrador)
+`PATCH /alterar/listagem?id=&status=`
+
+### Alteração de quantidade de itens (Administrador)
+`PATCH /alterar/quantidade?id=&quant=`
+
+### Alteração de Status de Usuário (Administrador)
+`PATCH /alterar/pedido?status=&id=&alterador=`
 
 ### Como Executar o Projeto
 
