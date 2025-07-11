@@ -52,7 +52,6 @@ A aplicação foi documentada utilizando a abordagem **C4 Model**, composta por 
 
 - **Backend**: Node.js com Express (API REST)
 - **Banco de Dados**: MySQL
-- **ORM**: Sequelize
 - **Frontend**: Em desenvolvimento
 - **Documentação de API**: Swagger/OpenAPI
 - **Autenticação**: JWT
